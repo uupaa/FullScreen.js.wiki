@@ -13,6 +13,8 @@ FullScreen.js は、フルスクリーンAPIをハンドリングする手段を
 
 ## Browser compatibility
 
+http://caniuse.com/#feat=fullscreen
+
 |                            | FullScreen.enable |
 |----------------------------|-------------------|
 | Chrome :desktop_computer:  | :o:               |
