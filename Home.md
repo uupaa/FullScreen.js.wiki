@@ -2,20 +2,20 @@ FullScreen.js は、フルスクリーンAPIをハンドリングする手段を
 
 ## Features
 
-- [FullScreen.enable](FullScreen#enable) はフルスクリーン機能が有効なら true になります
-- [FullScreen.on](FullScreen#on)(), [FullScreen.off](FullScreen#off)() で、 `fullscreenchange`, `fullscreenerror` イベントをハンドリングできます
-- [FullScreen.request](FullScreen#request)(node) で指定した node をフルスクリーン表示します
-- [FullScreen.toggle](FullScreen#toggle)(node) で指定した node のフルスクリーン表示状態を切り替えます
-- [FullScreen.exit](FullScreen#exit)() でフルスクリーン表示を終了します
-- [FullScreen.isActive](FullScreen#isActive)() はフルスクリーン表示中に true になります
-- [FullScreen.getActiveNode](FullScreen#getActiveNode)() はフルスクリーン表示している node を返します
-- [FullScreen.release](FullScreen#release)() は内部で抱えているリソースを解放します
+- [FullScreen.enable](FullScreen#fullscreenenable) はフルスクリーン機能が有効なら true になります
+- [FullScreen.on](FullScreen#fullscreenon)(), [FullScreen.off](FullScreen#fullscreenoff)() で、 `fullscreenchange`, `fullscreenerror` イベントをハンドリングできます
+- [FullScreen.request](FullScreen#fullscreenrequest)(node) で指定した node をフルスクリーン表示します
+- [FullScreen.toggle](FullScreen#fullscreentoggle)(node) で指定した node のフルスクリーン表示状態を切り替えます
+- [FullScreen.exit](FullScreen#fullscreenexit)() でフルスクリーン表示を終了します
+- [FullScreen.isActive](FullScreen#fullscreenisactive)() はフルスクリーン表示中に true になります
+- [FullScreen.getActiveNode](FullScreen#fullscreengetactivenode)() はフルスクリーン表示している node を返します
+- [FullScreen.release](FullScreen#fullscreenrelease)() は内部で抱えているリソースを解放します
 
 ## Browser compatibility
 
-|                            | FullScreen.enable | 
+|                            | FullScreen.enable |
 |----------------------------|-------------------|
-| Chrome :desktop_computer:  | :o:               | 
+| Chrome :desktop_computer:  | :o:               |
 | Chrome :iphone:            | :o:               |
 | Firefox                    | :o:               |
 | Safari :desktop_computer:  | :o:               |
@@ -94,3 +94,4 @@ function _exit() {
 }
 </script>
 ```
+
