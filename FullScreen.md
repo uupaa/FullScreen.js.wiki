@@ -32,7 +32,9 @@ FullScreen.on(**eventType**:String, **callback**:Function):void は、 `fullscre
 
 **callback**は、 イベント発生のタイミングで、 callback(**eventType**:String, **event**:Event):void の形でコールバックします。
 
-**callback** は二重登録できません。既に登録されている場合は無視します。
+- **callback** は二重登録できません。既に登録されている場合は無視します
+- **callback** の第一引数(eventType) は、 W3C で規定されているイベント名 `fullscreenchange` または `fullscreenerror` になります
+    - 必要に応じて第二引数(event) からより詳細なイベント情報を取得できます
 
 ```js
 if (FullScreen.enable) {
@@ -41,17 +43,17 @@ if (FullScreen.enable) {
 }
 
 function _onfullscreenchange(eventType, event) {
-    console.info(eventType);
+    console.info(eventType); // "fullscreenchange"
 }
 function _onfullscreenerror(eventType, event) {
-    console.info(eventType);
+    console.info(eventType); // "fullscreenerror"
 }
 ```
 
 
 ## FullScreen.off
 
-FullScreen.off(**eventType**:String, **callback**:Function):void は、登録済みの回転イベントをハンドリングする関数を削除します。
+FullScreen.off(**eventType**:String, **callback**:Function):void は、登録済みのイベントをハンドリングする関数を削除します。
 
 ```js
 FullScreen.off("fullscreenchange", _onfullscreenchange);
@@ -65,6 +67,61 @@ function _onfullscreenerror(eventType, event) {
     console.info(eventType);
 }
 ```
+
+## FullScreen.request
+
+FullScreen.request(**node**:Node):Promise|null は指定した **node** をフルスクリーン表示にします。
+
+- 最新の仕様に準拠したブラウザでは、戻り値が Promise になります
+- ユーザの操作を起点にこの関数を呼ぶ必要があります
+
+```js
+var content = document.querySelector("#content");
+
+FullScreen.request(content);
+```
+
+## FullScreen.toggle
+
+FullScreen.toggle(**node**:Node):Promise|null は指定した node のフルスクリーン表示状態を切り替えます。
+
+- 最新の仕様に準拠したブラウザでは、戻り値が Promise になります
+- ユーザの操作を起点にこの関数を呼ぶ必要があります
+
+```js
+var content = document.querySelector("#content");
+
+FullScreen.toggle(content);
+```
+
+## FullScreen.exit
+
+FullScreen.exit():Promise|null はフルスクリーン表示を終了します。
+
+- 最新の仕様に準拠したブラウザでは、戻り値が Promise になります。
+
+```js
+FullScreen.exit();
+```
+
+## FullScreen.isActive
+
+FullScreen.isActive():Boolean はフルスクリーン表示中に true になります。
+
+```js
+if (FullScreen.isActive()) {
+}
+```
+
+
+## FullScreen.getActiveNode
+
+FullScreen.getActiveNode():Node はフルスクリーン表示している node を返します。
+
+```js
+var node = FullScreen.getActiveNode(); // <div id="content">
+```
+
 
 ## FullScreen.release
 
@@ -80,7 +137,3 @@ if (FullScreen.enable) {
     FullScreen.enable // -> false
 }
 ```
-
-## FullScreen.isActive
-
-FullScreen.isActive():Boolean は
