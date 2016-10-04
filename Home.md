@@ -7,7 +7,6 @@ FullScreen.js は、フルスクリーンAPIをハンドリングする手段を
 - [FullScreen.request](FullScreen#request)(node) で指定した node をフルスクリーン表示します
 - [FullScreen.toggle](FullScreen#toggle)(node) で指定した node のフルスクリーン表示状態を切り替えます
 - [FullScreen.exit](FullScreen#exit)() でフルスクリーン表示を終了します
-- [FullScreen.enable](FullScreen#enable) はフルスクリーン機能が有効なら true になります
 - [FullScreen.isActive](FullScreen#isActive)() はフルスクリーン表示中に true になります
 - [FullScreen.getActiveNode](FullScreen#getActiveNode)() はフルスクリーン表示している node を返します
 - [FullScreen.release](FullScreen#release)() は内部で抱えているリソースを解放します
