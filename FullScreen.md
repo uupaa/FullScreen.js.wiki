@@ -8,14 +8,14 @@ If you want [publish to global namespace](https://github.com/uupaa/WebModule/wik
 
 ## API
 
-- [FullScreen.enable](#enable) はフルスクリーン機能が有効なら true になります
-- [FullScreen.on](#on)(), [FullScreen.off](#off)() で、 `fullscreenchange`, `fullscreenerror` イベントをハンドリングできます
-- [FullScreen.request](#request)(node) で指定した node をフルスクリーン表示します
-- [FullScreen.toggle](#toggle)(node) で指定した node のフルスクリーン表示状態を切り替えます
-- [FullScreen.exit](#exit)() でフルスクリーン表示を終了します
-- [FullScreen.isActive](#isActive)() はフルスクリーン表示中に true になります
-- [FullScreen.getActiveNode](#getActiveNode)() はフルスクリーン表示している node を返します
-- [FullScreen.release](#release)() は内部で抱えているリソースを解放します
+- [FullScreen.enable](#fullscreenenable) はフルスクリーン機能が有効なら true になります
+- [FullScreen.on](#fullscreenon)(), [FullScreen.off](#fullscreenoff)() で、 `fullscreenchange`, `fullscreenerror` イベントをハンドリングできます
+- [FullScreen.request](#fullscreenrequest)(node) で指定した node をフルスクリーン表示します
+- [FullScreen.toggle](#fullscreentoggle)(node) で指定した node のフルスクリーン表示状態を切り替えます
+- [FullScreen.exit](#fullscreenexit)() でフルスクリーン表示を終了します
+- [FullScreen.isActive](#fullscreenisactive)() はフルスクリーン表示中に true になります
+- [FullScreen.getActiveNode](#fullscreengetactivenode)() はフルスクリーン表示している node を返します
+- [FullScreen.release](#fullscreenrelease)() は内部で抱えているリソースを解放します
 
 ## FullScreen.enable
 
@@ -137,3 +137,4 @@ if (FullScreen.enable) {
     FullScreen.enable // -> false
 }
 ```
+
