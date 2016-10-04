@@ -10,6 +10,8 @@ If you want [publish to global namespace](https://github.com/uupaa/WebModule/wik
 
 - [FullScreen.enable](#fullscreenenable) はフルスクリーン機能が有効なら true になります
 - [FullScreen.on](#fullscreenon)(), [FullScreen.off](#fullscreenoff)() で、 `fullscreenchange`, `fullscreenerror` イベントをハンドリングできます
+    - [FullScreen.once](#fullscreenonce)() は一度だけ有効な FullScreen.on です
+    - [FullScreen.many](#fullscreenmany)() は指定した回数だけ有効な FullScreen.on です
 - [FullScreen.request](#fullscreenrequest)(node) で指定した node をフルスクリーン表示します
 - [FullScreen.toggle](#fullscreentoggle)(node) で指定した node のフルスクリーン表示状態を切り替えます
 - [FullScreen.exit](#fullscreenexit)() でフルスクリーン表示を終了します
@@ -49,6 +51,38 @@ function _onfullscreenerror(eventType, event) {
     console.info(eventType); // "fullscreenerror"
 }
 ```
+
+## FullScreen.once
+
+FullScreen.once(**eventType**:String, **callback**:Function):void は、一度だけ有効な FullScreen.on です。
+
+一度イベントが発生すると、自動的に FullScreen.off 相当の処理が行われます。
+
+```js
+if (FullScreen.enable) {
+    FullScreen.once("fullscreenchange", function(eventType, event) {
+        console.info(eventType); // "fullscreenchange"
+    });
+}
+```
+
+## FullScreen.many
+
+FullScreen.many(**eventType**:String, **callback**:Function, **remain**:UINT16):void は、 **remain** 回だけ有効な FullScreen.on です。
+
+**remain** に指定した回数イベントが発生すると、自動的に FullScreen.off 相当の処理が行われます。
+
+```js
+if (FullScreen.enable) {
+    FullScreen.many("fullscreenchange", function(eventType, event) {
+        console.info(eventType); // "fullscreenchange"
+    }, 3); // remain = 3
+}
+```
+
+
+
+FullScreen.on(**eventType**:String, **callback**:Function):void は、 `fullscreenchange` イベントまたは `fullscreenerror` イベントをハンドリングする関数を登録します。
 
 
 ## FullScreen.off
